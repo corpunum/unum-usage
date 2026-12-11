@@ -74,3 +74,26 @@ OpenUnum is a local-first agent framework, and its Rust engines (search, schedul
 - [Handover and open work](HANDOVER.md)
 - [corpunum.com](https://corpunum.com)
 - License: Apache-2.0
+
+## Row schema
+
+Every line of `<engine>.jsonl` is exactly one JSON object with six fields, emitted in this order by `fn line()` in `src/lib.rs`:
+
+| field | type | meaning | example |
+|---|---|---|---|
+| `ts` | string | RFC 3339 UTC with millisecond precision, hand-formatted by the crate (no date crate): `YYYY-MM-DDTHH:MM:SS.mmmZ`, literal `Z`, no offset | `2026-11-06T12:34:56.789Z` |
+| `engine` | string | engine id, sanitized by `clean_engine`: ASCII alphanumerics, `-`, `_`, lowercased, max 48 chars, `unknown` if empty after sanitizing | `unumship` |
+| `kind` | string | event kind, normalized by `clean_kind`: `cmd`, `route`, `mcp`; anything else is stored as `fn` | `cmd` |
+| `name` | string | event name (a subcommand, a route pattern, a tool name); control characters stripped, truncated to 96 characters | `ship` |
+| `ok` | boolean | whether the recorded operation succeeded | `true` |
+| `ms` | integer | duration in milliseconds (`u64` in the crate) | `412` |
+
+A line as written on disk (the crate's format string):
+
+```json
+{"ts":"2026-11-06T12:34:56.789Z","engine":"unumship","kind":"cmd","name":"ship","ok":true,"ms":412}
+```
+
+Machine-readable contract: [schema/row.schema.json](schema/row.schema.json) (JSON Schema draft 2020-12; pins the `ts` pattern and `additionalProperties: false`).
+
+Consumers pin this crate by git rev, so any change to the row shape (renamed field, added/removed field, changed type) is breaking for them: when the schema changes, bump the consumer's pinned rev, and keep `schema/row.schema.json` in sync with `fn line()`.
