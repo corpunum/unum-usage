@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://corpunum.com/usage/schema/row.schema.json",
+  "title": "Usage row",
+  "description": "One JSON line emitted by the `usage` Rust crate (fn line() in src/lib.rs). The OpenUnum collector consumes these rows; this schema is the contract both sides must honor so they cannot drift.",
+  "type": "object",
+  "required": ["ts", "engine", "kind", "name", "ok", "ms"],
+  "additionalProperties": false,
+  "properties": {
+    "ts": {
+      "description": "Timestamp in UTC, hand-formatted by the crate as YYYY-MM-DDTHH:MM:SS.mmmZ (RFC 3339 with exactly three fractional digits, literal Z, no offset).",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "engine": {
+      "description": "Engine identifier, sanitized by the crate before emission.",
+      "type": "string"
+    },
+    "kind": {
+      "description": "Event kind, sanitized by the crate before emission.",
+      "type": "string"
+    },
+    "name": {
+      "description": "Event name, control characters stripped and truncated to NAME_MAX by the crate.",
+      "type": "string"
+    },
+    "ok": {
+      "description": "Whether the recorded operation succeeded.",
+      "type": "boolean"
+    },
+    "ms": {
+      "description": "Duration in milliseconds (u64 in the crate).",
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
