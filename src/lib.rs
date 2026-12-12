@@ -20,6 +20,7 @@
 
 pub mod cost_attribution;
 pub mod quota_forecast;
+pub mod slo_error_budget;
 
 use std::collections::HashMap;
 use std::fs::{self, File, OpenOptions};
