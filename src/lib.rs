@@ -20,6 +20,7 @@
 
 pub mod burn_rate_eta;
 pub mod cost_attribution;
+pub mod cost_reconciler;
 pub mod quota_forecast;
 pub mod slo_error_budget;
 
