@@ -21,6 +21,7 @@
 pub mod burn_rate_eta;
 pub mod cost_attribution;
 pub mod cost_reconciler;
+pub mod energy_pelt_efficiency;
 pub mod quota_forecast;
 pub mod slo_error_budget;
 pub mod swarm_quota_governor;
