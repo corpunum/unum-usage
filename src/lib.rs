@@ -25,6 +25,7 @@ pub mod energy_pelt_efficiency;
 pub mod queueing_slo_capacity;
 pub mod quota_forecast;
 pub mod slo_error_budget;
+pub mod stochastic_budget_control;
 pub mod swarm_quota_governor;
 
 use std::collections::HashMap;
