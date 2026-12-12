@@ -23,6 +23,7 @@ pub mod cost_attribution;
 pub mod cost_reconciler;
 pub mod quota_forecast;
 pub mod slo_error_budget;
+pub mod swarm_quota_governor;
 
 use std::collections::HashMap;
 use std::fs::{self, File, OpenOptions};
