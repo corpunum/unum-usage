@@ -18,6 +18,7 @@
 //! directory. `UNUM_USAGE_MAX_BYTES` overrides the 20 MB rollover (tests).
 //! Short-lived processes should call [`flush`] (or use [`cmd_exit`]) before exit.
 
+pub mod cost_attribution;
 pub mod quota_forecast;
 
 use std::collections::HashMap;
